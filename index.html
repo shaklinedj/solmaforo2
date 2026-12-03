@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SolmÃ¡foro Dreams</title>
+    <title>Solmáforo Dreams</title>
     <link rel="icon" href="assets/semaforo.ico" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -12,67 +12,67 @@
 </head>
 <body class="sky-clear-day">
 
-    <!-- Modal de selecciÃ³n de regiÃ³n (se abre solo la primera vez o al pulsar "Cambiar") -->
+    <!-- Modal de selección de región (se abre solo la primera vez o al pulsar "Cambiar") -->
     <div id="regionModal" class="modal-backdrop hidden">
         <div class="modal-box">
-            <h2>Elige tu regiÃ³n</h2>
-            <p class="modal-sub">Se guardarÃ¡ automÃ¡ticamente en este dispositivo.</p>
+            <h2>Elige tu región</h2>
+            <p class="modal-sub">Se guardará automáticamente en este dispositivo.</p>
             <select id="regionSelector" class="modal-select">
                 <option value="1">Arica y Parinacota</option>
-                <option value="2">Iquique (TarapacÃ¡)</option>
+                <option value="2">Iquique (Tarapacá)</option>
                 <option value="3">Antofagasta</option>
                 <option value="4">Atacama</option>
                 <option value="5">Coquimbo</option>
-                <option value="6">ValparaÃ­so</option>
-                <option value="7" selected>RegiÃ³n Metropolitana</option>
-                <option value="8">San Francisco de Mostazal Â· Monticello (O'Higgins)</option>
+                <option value="6">Valparaíso</option>
+                <option value="7" selected>Región Metropolitana</option>
+                <option value="8">San Francisco de Mostazal · Monticello (O'Higgins)</option>
                 <option value="9">Talca (Maule)</option>
-                <option value="10">Ã‘uble</option>
-                <option value="11">BiobÃ­o</option>
-                <option value="12">Temuco (La AraucanÃ­a)</option>
-                <option value="13">Valdivia (Los RÃ­os)</option>
+                <option value="10">Ñuble</option>
+                <option value="11">Biobío</option>
+                <option value="12">Temuco (La Araucanía)</option>
+                <option value="13">Valdivia (Los Ríos)</option>
                 <option value="14">Puerto Varas (Los Lagos)</option>
-                <option value="15">Coyhaique (AysÃ©n)</option>
+                <option value="15">Coyhaique (Aysén)</option>
                 <option value="16">Punta Arenas (Magallanes)</option>
             </select>
             <button id="confirmRegion" class="modal-btn">Confirmar</button>
         </div>
     </div>
 
-    <!-- Capa 1: Cielo dinÃ¡mico + Sol/Luna + Estrellas + Nubes -->
+    <!-- Capa 1: Cielo dinámico + Sol/Luna + Estrellas + Nubes -->
     <div id="sky-layer" class="sky-layer">
         <div id="stars-layer" class="stars-layer"></div>
         <div id="celestial-body" class="celestial-body sun"></div>
         <div id="clouds-layer" class="clouds-layer"></div>
     </div>
 
-    <!-- Capa 2: PartÃ­culas climÃ¡ticas (Lluvia / Nieve / RelÃ¡mpagos) -->
+    <!-- Capa 2: Partículas climáticas (Lluvia / Nieve / Relámpagos) -->
     <canvas id="weather-canvas"></canvas>
 
-    <!-- Capa 3: Paisaje icÃ³nico SVG Ãºnico para cada una de las 16 regiones -->
+    <!-- Capa 3: Paisaje icónico SVG único para cada una de las 16 regiones -->
     <div id="landscape-layer" class="landscape-layer"></div>
 
     <!-- Contenido Principal Centrado -->
     <main class="center-stage">
         <section class="card glass-card hero-uv-card" id="hero-uv-card">
 
-            <!-- Cabecera: TÃ­tulo + RegiÃ³n + BotÃ³n discreto para cambiar -->
+            <!-- Cabecera: Título + Región + Botón discreto para cambiar -->
             <div class="location-weather-bar">
                 <div class="header-top-row">
                     <div class="loc-info">
                         <span class="dot-live"></span>
-                        <span class="app-brand">SolmÃ¡foro Dreams</span>
-                        <span class="sep">Â·</span>
-                        <span id="region-biome-label">RegiÃ³n Metropolitana</span>
+                        <span class="app-brand">Solmáforo Dreams</span>
+                        <span class="sep">·</span>
+                        <span id="region-biome-label">Región Metropolitana</span>
                     </div>
-                    <button id="btnChangeRegion" class="btn-change-region" title="Cambiar regiÃ³n">ðŸ“ Cambiar</button>
+                    <button id="btnChangeRegion" class="btn-change-region" title="Cambiar región">📍 Cambiar</button>
                 </div>
 
                 <div class="weather-pills">
-                    <span class="w-pill">ðŸŒ¡ï¸ <strong id="temp-value">--Â°C</strong></span>
+                    <span class="w-pill">🌡️ <strong id="temp-value">--°C</strong></span>
                     <span class="w-pill"><span id="weather-icon-text">Cargando...</span></span>
-                    <span class="w-pill">ðŸ’§ <span id="humidity-value">--%</span></span>
-                    <span class="w-pill">ðŸ’¨ <span id="wind-value">-- km/h</span></span>
+                    <span class="w-pill">💧 <span id="humidity-value">--%</span></span>
+                    <span class="w-pill">💨 <span id="wind-value">-- km/h</span></span>
                 </div>
             </div>
 
@@ -85,13 +85,13 @@
                 <div class="clock-box"><span id="segundos">00</span><small>SEG</small></div>
             </div>
 
-            <!-- SemÃ¡foro UV Protagonista (Color dominante de alto contraste) -->
+            <!-- Semáforo UV Protagonista (Color dominante de alto contraste) -->
             <div class="uv-hero-display" id="uv-hero-display">
                 <div class="uv-semaphore-ring" id="uv-semaphore-ring">
                     <div class="uv-color-banner" id="uv-level-badge">...</div>
                     <div class="uv-main-row">
                         <div class="uv-number-wrap">
-                            <span class="uv-label-top">ÃNDICE UV</span>
+                            <span class="uv-label-top">ÍNDICE UV</span>
                             <span id="uv-index" class="uv-big-number">--</span>
                         </div>
                         <div id="lottieContainer" class="lottie-box"></div>
@@ -111,19 +111,18 @@
         <!-- Placa estilo museo debajo del cuadro con el hito del paisaje -->
         <div id="museum-plaque" class="museum-plaque">
             <span id="plaque-title" class="plaque-title">Cordillera de los Andes</span>
-            <span class="plaque-sep">Â·</span>
-            <span id="plaque-subtitle" class="plaque-subtitle">RegiÃ³n Metropolitana</span>
+            <span class="plaque-sep">·</span>
+            <span id="plaque-subtitle" class="plaque-subtitle">Región Metropolitana</span>
         </div>
     </main>
 
     <!-- Footer -->
     <footer class="bottom-bar">
-        <span>IT Dreams Â· Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> / <a href="https://indiceuv.cl" target="_blank" rel="noopener">indiceuv.cl</a></span>
-        <span>Â·</span>
+        <span>IT Dreams · Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> / <a href="https://indiceuv.cl" target="_blank" rel="noopener">indiceuv.cl</a></span>
+        <span>·</span>
         <span id="ultimallamada">Actualizando...</span>
     </footer>
 
     <script src="assets/js/script.js"></script>
 </body>
 </html>
-
