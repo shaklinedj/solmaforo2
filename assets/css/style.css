@@ -1,101 +1,576 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500&display=swap');
+:root {
+    --uv-color: #2EEA1D;
+    --uv-text-on-color: #0f172a;
+    --uv-glow: rgba(46, 234, 29, 0.55);
+    --glass-bg: rgba(12, 18, 34, 0.54);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --text-main: #f8fafc;
+    --text-muted: #cbd5e1;
+}
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Open Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
 }
 
 body {
-    height: 100vh;
-  /* background: linear-gradient(120deg, #ffe53bd8, #ff2525da);*/
+    min-height: 100vh;
+    color: var(--text-main);
+    overflow-x: hidden;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: center;
-    flex-direction: column; /* Añadido para alinear verticalmente */
+    position: relative;
+    transition: background 1.2s ease;
+    background: linear-gradient(180deg, #1d6fa5 0%, #5bb2e6 55%, #b3e5fc 100%);
+    padding: 18px 0 42px;
 }
 
-.relogio-container {
+/* ==================== MODAL DE REGIÓN ==================== */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(8px);
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 20px;
+}
+
+.modal-backdrop.hidden {
+    display: none;
+}
+
+.modal-box {
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    padding: 26px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    display: flex;
     flex-direction: column;
+    gap: 14px;
     text-align: center;
 }
 
-.relogio {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    height: 200px;
-    width: 550px;
-    background: transparent;
-    border-radius: 3px;
-    box-shadow: 0px 8px 10px rgba(0, 0, 0, .5);
+.modal-box h2 {
+    font-size: 22px;
+    font-weight: 700;
 }
 
-.relogio div {
-    height: 170px;
-    width: 150px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+.modal-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: -6px;
+}
+
+.modal-select {
+    background: #1e293b;
     color: #fff;
-    background: rgba(5, 5, 5, .9);
-    box-shadow: 5px 5px 15px rgba(0, 0, 0, .7);
-    border-radius: 7px;
-    letter-spacing: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 15px;
+    outline: none;
 }
 
-.relogio span {
-    font-weight: bolder;
-    font-size: 60px;
+.modal-btn {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
 }
 
-.relogio span.tempo {
+.modal-btn:hover {
+    opacity: 0.92;
+}
+
+/* ==================== CAPAS ATMOSFÉRICAS ==================== */
+.sky-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    transition: background 1.2s ease;
+}
+
+body.sky-clear-day .sky-layer {
+    background: linear-gradient(180deg, #0b4f8a 0%, #2a8bd1 48%, #87ceeb 100%);
+}
+
+body.sky-cloudy .sky-layer {
+    background: linear-gradient(180deg, #3a4f66 0%, #647b91 55%, #9eb0c2 100%);
+}
+
+body.sky-rain .sky-layer {
+    background: linear-gradient(180deg, #1b2838 0%, #2e4057 55%, #4b6178 100%);
+}
+
+body.sky-snow .sky-layer {
+    background: linear-gradient(180deg, #4b6584 0%, #778ca3 55%, #d1d8e0 100%);
+}
+
+body.sky-storm .sky-layer {
+    background: linear-gradient(180deg, #0c101a 0%, #1c2436 60%, #303a52 100%);
+}
+
+body.sky-night .sky-layer {
+    background: linear-gradient(180deg, #040714 0%, #0b132b 55%, #1c2541 100%);
+}
+
+.stars-layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+body.sky-night .stars-layer {
+    opacity: 1;
+}
+
+.star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 3s infinite ease-in-out alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.25; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); }
+}
+
+.celestial-body {
+    position: absolute;
+    top: 7%;
+    right: 9%;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    transition: all 1s ease;
+}
+
+.celestial-body.sun {
+    background: radial-gradient(circle, #fffbe0 15%, #ffd93d 55%, #ff9a00 100%);
+    box-shadow: 0 0 60px 20px rgba(255, 217, 61, 0.55);
+    animation: pulseSun 4s infinite ease-in-out;
+}
+
+.celestial-body.moon {
+    background: radial-gradient(circle at 35% 35%, #ffffff 10%, #e2e8f0 60%, #94a3b8 100%);
+    box-shadow: 0 0 35px 8px rgba(226, 232, 240, 0.35);
+    width: 76px;
+    height: 76px;
+}
+
+.celestial-body.hidden-celestial {
+    opacity: 0.2;
+    filter: blur(4px);
+}
+
+@keyframes pulseSun {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+}
+
+.clouds-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 999px;
+    filter: blur(1px);
+    animation: drift linear infinite;
+}
+
+.cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 55%;
+    height: 150%;
+    top: -65%;
+    left: 15%;
+}
+
+.cloud::after {
+    width: 40%;
+    height: 120%;
+    top: -45%;
+    right: 15%;
+}
+
+body.sky-rain .cloud,
+body.sky-storm .cloud {
+    background: rgba(148, 163, 184, 0.65);
+}
+
+body.sky-night .cloud {
+    background: rgba(100, 116, 139, 0.35);
+}
+
+@keyframes drift {
+    from { transform: translateX(-220px); }
+    to { transform: translateX(calc(100vw + 220px)); }
+}
+
+#weather-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.landscape-layer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 50vh;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+    transition: filter 1s ease;
+}
+
+body.sky-night .landscape-layer {
+    filter: brightness(0.68) contrast(1.08);
+}
+
+.landscape-layer svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ==================== ESCENARIO CENTRAL ==================== */
+.center-stage {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Placa discreta estilo museo debajo del cuadro */
+.museum-plaque {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    color: #e2e8f0;
+    letter-spacing: 0.4px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.plaque-title {
+    font-weight: 700;
+    color: #fff;
+}
+
+.plaque-sep {
+    opacity: 0.45;
+}
+
+.plaque-subtitle {
+    color: #cbd5e1;
+    font-style: italic;
+}
+
+.glass-card {
+    width: 100%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 26px;
+    padding: 22px 26px;
+}
+
+.hero-uv-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    border: 3px solid var(--uv-color);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5), 0 0 45px var(--uv-glow);
+    transition: border-color 0.6s ease, box-shadow 0.6s ease;
+}
+
+/* Barra superior dentro de la tarjeta */
+.location-weather-bar {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding-bottom: 12px;
+}
+
+.header-top-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.loc-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #f1f5f9;
+    letter-spacing: 0.3px;
+}
+
+.app-brand {
+    font-weight: 800;
+    color: #fff;
+}
+
+.sep {
+    opacity: 0.5;
+}
+
+.dot-live {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+    flex-shrink: 0;
+}
+
+.btn-change-region {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #f8fafc;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-change-region:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.weather-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.w-pill {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: #f1f5f9;
+}
+
+/* Reloj */
+.clock-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.clock-box {
+    background: rgba(5, 8, 18, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 7px 16px;
+    text-align: center;
+    min-width: 76px;
+}
+
+.clock-box span {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.clock-box small {
     font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
 }
 
-/* Estilos para el texto "Dreams te cuida" */
-.dreams-text {
-    font-size: 22px; /* Tamaño de fuente */
-    color: rgb(239, 235, 235); /* Color de texto */
+.clock-sep {
+    font-size: 22px;
+    font-weight: 700;
+    opacity: 0.6;
+}
+
+/* Semáforo UV de Alto Impacto Visual */
+.uv-hero-display {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.uv-semaphore-ring {
+    width: 100%;
+    max-width: 410px;
+    border-radius: 22px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.96);
+    color: #0f172a;
+    border: 5px solid var(--uv-color);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3), 0 0 24px var(--uv-glow);
+    transition: all 0.5s ease;
+}
+
+.uv-color-banner {
+    width: 100%;
+    background: var(--uv-color);
+    color: var(--uv-text-on-color);
     text-align: center;
-    margin-top: 10px;
-    padding: 10px;
-    background-color: rgb(215, 56, 232); /* Fondo del cuadro */
-    border-radius: 5px; /* Borde redondeado */
-    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.3); 
+    padding: 7px 12px;
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: background 0.5s ease, color 0.5s ease;
 }
 
-/* Estilos para el cuadro del índice UV */
-.uv-index-box {
-    font-size: 20px;
-    color: #000;
-    text-align: center;
-    margin-top: 10px;
-    padding: 10px;
-    border: 1px solid #000;
-    background-color: rgb(250, 255, 250);
-    border-radius: 5px;
-    
-    box-shadow: 5px 5px 15px rgba(0, 0, 0, .7);
-    border-radius: 7px;
-    letter-spacing: 3px;
+.uv-main-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    padding: 14px 24px;
 }
 
-/* Estilos para el mensaje chileno */
+.uv-number-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.uv-label-top {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #475569;
+}
+
+.uv-big-number {
+    font-size: 76px;
+    font-weight: 800;
+    line-height: 1;
+    color: #0f172a;
+}
+
+.lottie-box {
+    width: 112px;
+    height: 112px;
+}
+
+.scale-wrap {
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.escala-img {
+    max-width: 100%;
+    height: auto;
+    max-height: 50px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 4px;
+}
+
 .uv-message-box {
-    font-size: 20px; /* Tamaño de fuente */
-    color: rgb(255, 255, 255); /* Color de texto */
-    text-align: center;
-    margin-top: 10px;
-    padding: 10px;
-    background-color: rgb(41, 77, 221); /* Fondo del cuadro */
-    border-radius: 5px; /* Borde redondeado */
-    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.3); /* Sombra */
+    width: 100%;
+    background: rgba(15, 23, 42, 0.82);
+    border-left: 5px solid var(--uv-color);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 14px;
+    line-height: 1.52;
+    color: #f1f5f9;
 }
 
+/* Footer */
+.bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    text-align: center;
+    padding: 8px 16px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(2, 6, 23, 0.35);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
 
-/***Feito por Larissa V. Kich***/
+.bottom-bar a {
+    color: #7dd3fc;
+    text-decoration: none;
+}
+
+.bottom-bar a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .uv-main-row {
+        gap: 14px;
+        padding: 12px 16px;
+    }
+    .uv-big-number {
+        font-size: 58px;
+    }
+}
